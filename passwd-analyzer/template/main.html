@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Password Strength Analyzer</h1>
+            <p>Check how secure your password is and get recommendations for improvement</p>
+        </header>
+
+        <main>
+            <div class="analyzer-container">
+                <div class="input-section">
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            id="passwordInput" 
+                            placeholder="Enter your password to analyze..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="toggleVisibility" class="toggle-btn">
+                            👁️
+                        </button>
+                    </div>
+                    <button id="analyzeBtn" class="analyze-btn">Analyze Password</button>
+                </div>
+
+                <div class="results-section">
+                    <div class="strength-meter">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-label" id="strengthLabel">Enter a password</div>
+                    </div>
+
+                    <div class="criteria-grid">
+                        <div class="criterion" id="lengthCriterion">
+                            <span class="criterion-icon">⏳</span>
+                            <span class="criterion-text">Length (8+ chars)</span>
+                        </div>
+                        <div class="criterion" id="lowercaseCriterion">
+                            <span class="criterion-icon">a</span>
+                            <span class="criterion-text">Lowercase letters</span>
+                        </div>
+                        <div class="criterion" id="uppercaseCriterion">
+                            <span class="criterion-icon">A</span>
+                            <span class="criterion-text">Uppercase letters</span>
+                        </div>
+                        <div class="criterion" id="digitsCriterion">
+                            <span class="criterion-icon">1</span>
+                            <span class="criterion-text">Numbers</span>
+                        </div>
+                        <div class="criterion" id="specialCriterion">
+                            <span class="criterion-icon">#</span>
+                            <span class="criterion-text">Special characters</span>
+                        </div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3>Analysis Results</h3>
+                        <div id="feedbackList" class="feedback-list">
+                            <div class="feedback-item">Enter a password to see analysis</div>
+                        </div>
+                    </div>
+
+                    <div class="suggestions-section">
+                        <h3>Suggestions</h3>
+                        <div id="suggestionsList" class="suggestions-list">
+                            <div class="suggestion-item">Password analysis will appear here</div>
+                        </div>
+                    </div>
+
+                    <div class="security-info">
+                        <div class="info-item">
+                            <span class="info-label">Estimated crack time:</span>
+                            <span class="info-value" id="crackTime">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Password length:</span>
+                            <span class="info-value" id="passwordLength">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h3>Password Security Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>💡 Use Long Passwords</h4>
+                        <p>Longer passwords are harder to crack. Aim for at least 12 characters.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🔤 Mix Character Types</h4>
+                        <p>Combine uppercase, lowercase, numbers, and special characters.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🚫 Avoid Common Patterns</h4>
+                        <p>Don't use sequential characters, repeated patterns, or common words.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🔐 Use Unique Passwords</h4>
+                        <p>Never reuse passwords across different accounts and services.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created with Flask & JavaScript | Secure Password Practices</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
